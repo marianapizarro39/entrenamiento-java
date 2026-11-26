@@ -105,3 +105,4 @@
 - *Hecho:*
   - **Lunes 23 y martes 24:** Implementé DELETE /api/personas/{id} (controller, servicio y PersonaServiceImpl) con hard delete provisional, 204 si existe y 404 si no, y agregué las peticiones de eliminar en pruebas.http (204, 404, 404 al repetir, 404 de id inexistente y 400 de id inválido). Documenté el endpoint en api.md y decisiones.md (decisión 23). También terminé los ajustes del PR #33 de la HU-07 y el martes se fusionó.
   - **Miércoles 25:** Subí los cambios en commits separados, corrí los tests y tomé las capturas iniciales de la HU-08.
+  - **Jueves 26:** Hice las correcciones solicitadas en la HU-08, fusione está con la rama principal `main` y empecé con la HU-09, en está hice la documentación inicial.
