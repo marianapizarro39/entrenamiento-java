@@ -45,7 +45,7 @@ public class PersonaController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-            personaService.eliminar(id);
+        personaService.eliminar(id);
         return ResponseEntity.noContent().build();
     }
 }
