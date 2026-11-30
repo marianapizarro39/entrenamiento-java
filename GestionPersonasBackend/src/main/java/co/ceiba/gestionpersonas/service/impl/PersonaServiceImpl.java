@@ -36,8 +36,8 @@ public class PersonaServiceImpl implements PersonaService {
 
         Persona persona = new Persona(
                 null,
-                request.nombre().trim(),
-                request.apellido().trim(),
+                limpiarTexto(request.nombre()),
+                limpiarTexto(request.apellido()),
                 email,
                 request.fechaNacimiento()
         );
@@ -85,8 +85,8 @@ public class PersonaServiceImpl implements PersonaService {
             throw new EmailYaExisteException(email);
         }
 
-        persona.setNombre(request.nombre().trim());
-        persona.setApellido(request.apellido().trim());
+        persona.setNombre(limpiarTexto(request.nombre()));
+        persona.setApellido(limpiarTexto(request.apellido()));
         persona.setEmail(email);
         persona.setFechaNacimiento(request.fechaNacimiento());
 
@@ -123,5 +123,9 @@ public class PersonaServiceImpl implements PersonaService {
 
     private boolean emailLoTieneOtraPersona(String email, Long id) {
         return personaRepository.existsByEmailAndIdNot(email, id);
+    }
+
+    private String limpiarTexto(String texto) {
+        return texto.trim();
     }
 }
