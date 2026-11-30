@@ -165,6 +165,14 @@ Aquí dejo las decisiones generales que he tomado en el proyecto de gestión de 
 
 **Log:** al eliminar dejo un `INFO` solo con el id. No guardo el nombre ni el correo para no dejar datos personales en los logs.
 
+## 24. Refactorizar sin cambiar el comportamiento
+
+**Decisión:** en la HU-09 limpié `PersonaServiceImpl` y `PersonaController` con refactorings pequeños (Extract Method) y sin modificar ningún test. Saqué `normalizarEmail`, `buscarPersonaOLanzarError`, `emailLoTieneOtraPersona` y `limpiarTexto`, y cambié el import con `*` del controller por imports explícitos.
+
+**Por qué:** si un test se tiene que cambiar, ya no es una refactorización sino un cambio de comportamiento. Por eso los 10 tests del servicio quedaron igual y los corrí después de cada cambio. El comentario "Solo hay conflicto si el email lo tiene OTRA persona" lo reemplacé por el nombre del método, y el comentario del dirty checking lo dejé porque explica por qué llamo a `save()`, no qué hace el código.
+
+**Lo que no cambié:** `buscarPorId` sigue con su propio `findById` y `orElseThrow`, sin usar `buscarPersonaOLanzarError`. Ese método solo lee y no escribe log, y si lo usaba iba a agregar un log que antes no existía. Lo único que cambió fue el texto del log cuando no existe la persona: ahora es el mismo para actualizar y eliminar.
+
 ## ⏳ Decisiones pendientes
 
 Estas todavía no las he tomado porque no llegan hasta las próximas historias:
