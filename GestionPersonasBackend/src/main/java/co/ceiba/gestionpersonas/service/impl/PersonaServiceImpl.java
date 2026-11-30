@@ -76,11 +76,7 @@ public class PersonaServiceImpl implements PersonaService {
     public PersonaResponse actualizar(Long id, PersonaRequest request) {
         log.info("Actualizando la persona con id {}", id);
 
-        Persona persona = personaRepository.findById(id)
-                .orElseThrow(() -> {
-                    log.warn("No se actualizó la persona con id {}: no existe", id);
-                    return new PersonaNoEncontradaException(id);
-                });
+        Persona persona = buscarPersonaOLanzarError(id);
 
         String email = normalizarEmail(request.email());
 
@@ -107,11 +103,7 @@ public class PersonaServiceImpl implements PersonaService {
     public void eliminar(Long id) {
         log.info("Eliminando la persona con id {}", id);
 
-        Persona persona = personaRepository.findById(id)
-                .orElseThrow(() -> {
-                    log.warn("No se eliminó la persona con id {}: no existe", id);
-                    return new PersonaNoEncontradaException(id);
-                });
+        Persona persona = buscarPersonaOLanzarError(id);
 
         personaRepository.delete(persona);
 
@@ -120,5 +112,13 @@ public class PersonaServiceImpl implements PersonaService {
 
     private String normalizarEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private Persona buscarPersonaOLanzarError(Long id) {
+        return personaRepository.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("No se encontró la persona con id {}", id);
+                    return new PersonaNoEncontradaException(id);
+                });
     }
 }
