@@ -94,15 +94,28 @@
   - **Jueves 19 y viernes 20:** apliqué las correcciones de la revisión del PR #33: agregué logs al servicio con SLF4J, quité imports repetidos, reforcé el test de actualizar con `verify(save)` y actualicé la documentación y la descripción del PR. Empecé con la HU-08 en mi equipo, sin subirla todavía: escribí la historia, el refinamiento y el index.md, y agregué el enlace en el índice general del proyecto.
   
 ## 📅 Semana 9 (23 noviembre - 27 noviembre)
-- *Aprendí:*
+- **Aprendí:**
   - Que en REST Client la variable {{crearParaEliminar.response.body.$.id}} solo se llena cuando envío el POST en la sesión actual de VS Code. Si no lo envío primero, sale un aviso azul de información (no es un error). Si cierro o recargo VS Code, hay que volver a enviarlo.
   - Que si el POST de Elena responde 409 es porque PostgreSQL conserva los datos entre ejecuciones, y como el 409 no trae id, la variable queda vacía. Hay que cambiar el email.
   - Que el error "connection refused" del Send Request significa que la aplicación no estaba corriendo en el puerto 8080.
   - Que los avisos de nueva versión de Spring Boot en el archivo de build son informativos, y no conviene actualizar a mitad de una HU.
-- *No entendí todavía:* La duda que tenía ya fue resuelta en su momento por mi mentor pero era porque salian lineas azules debajo de las variables en pruebas.http.
-- *Busqué por mi cuenta:* Porque en pruebas.http salian las lineas onduladas azules debajo de la variable.
-- *IA:* No utilicé la IA en la HU-08. Lo que verifiqué yo: respuestas 201, 204, 404 y 400 en pruebas.http, que los tests pasen y que el código no presente errores.
-- *Hecho:*
+  - Qué es un code smell y cómo se nombra con el catálogo de Refactoring Guru. En mi código encontré Duplicate Code (el mismo `.trim().toLowerCase()` del email en `crear` y `actualizar`, y la misma búsqueda con `orElseThrow` y `warn` en `actualizar` y `eliminar`) y Comments (un comentario que explicaba lo que hacía un `if`).
+  - Que el refactoring para esos smells es Extract Method: sacar el código repetido a un método con un nombre claro (`normalizarEmail`, `buscarPersonaOLanzarError`, `emailLoTieneOtraPersona` y `limpiarTexto`). El nombre del método puede reemplazar a un comentario.
+  - Que una refactorización no cambia el comportamiento: los tests que ya existen tienen que pasar sin modificarlos. Si hay que tocar un test, ya no es una refactorización. Por eso hago un commit por refactoring y corro los tests después de cada uno.
+  - Que no todo se cambia: dejé `buscarPorId` con su propio `findById` y lo documenté en la decisión 24.
+- **No entendí todavía:** Nada pendiente.
+- **Busqué por mi cuenta:** el catálogo de Refactoring Guru (Duplicate Code, Comments y Extract Method) para ponerle a cada code smell su nombre y su refactoring; y por qué en `pruebas.http` salían líneas azules onduladas debajo de las variables.
+- **IA:** No utilicé la IA en la HU-08 ni en el código de la HU-09. Lo que verifiqué yo: respuestas 201, 204, 404 y 400 en pruebas.http, que los tests pasen y que el código no presente errores.
+- **Hecho:**
   - **Lunes 23 y martes 24:** Implementé DELETE /api/personas/{id} (controller, servicio y PersonaServiceImpl) con hard delete provisional, 204 si existe y 404 si no, y agregué las peticiones de eliminar en pruebas.http (204, 404, 404 al repetir, 404 de id inexistente y 400 de id inválido). Documenté el endpoint en api.md y decisiones.md (decisión 23). También terminé los ajustes del PR #33 de la HU-07 y el martes se fusionó.
   - **Miércoles 25:** Subí los cambios en commits separados, corrí los tests y tomé las capturas iniciales de la HU-08.
-  - **Jueves 26:** Hice las correcciones solicitadas en la HU-08, fusione está con la rama principal `main` y empecé con la HU-09, en está hice la documentación inicial.
+  - **Jueves 26:** Hice las correcciones solicitadas en la HU-08, fusioné esta con la rama principal `main` y empecé con la HU-09, en esta hice la documentación inicial.
+  - **Viernes 27:** Terminé en mi equipo los refactorings de la HU-09 en `PersonaServiceImpl` y `PersonaController`. Hice el commit de la sangría, pero no pude subir los cambios al repositorio porque tuve problemas de internet.
+
+## 📅 Semana 10 (30 noviembre - 4 diciembre)
+- **Aprendí:** (lo lleno según lo que haga esta semana)
+- **No entendí todavía:** Si la HU-07 a la HU-09 eran del Sprint 2 o del Sprint 3. Ya lo entendí: cada mes es un sprint, y la HU-07 a la HU-10 son del Sprint 3. La sesión de cierre del Sprint 2 se corrió a esta semana.
+- **Busqué por mi cuenta:** (lo lleno según lo que haga esta semana)
+- **IA:** (la completo al final de la semana)
+- **Hecho:**
+  - **Lunes 30:** Separé los refactorings en commits, uno por cada Extract Method, y los subí al repositorio junto con el commit de la sangría. Después actualicé la documentación de la HU-09: la tabla de code smells, el refinamiento, el README y los índices.
