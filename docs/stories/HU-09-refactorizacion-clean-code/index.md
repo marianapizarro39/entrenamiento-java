@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Estado | 🚧 En progreso |
-| Pull request | Pendiente |
+| Estado | ✅ Fusionada en `main` |
+| Pull request | #35 |
 | Rama | `feature/HU-09-refactorizacion-clean-code` |
 
 Esta carpeta documenta la refactorización de la capa de servicio y los controladores aplicando Clean Code, sin cambiar el comportamiento.

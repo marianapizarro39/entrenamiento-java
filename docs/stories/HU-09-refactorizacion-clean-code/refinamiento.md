@@ -1,6 +1,6 @@
 # Refinamiento HU-09: Refactorización Clean Code
 
-**Estado:** 🚧 En progreso
+**Estado:** ✅ Fusionada en `main` (PR #35)
 
 ## Qué se va a hacer
 
@@ -34,6 +34,7 @@ Revisar mi propio código de `PersonaServiceImpl` y `PersonaController`, identif
 ## Riesgos
 
 - Que un refactoring cambie el comportamiento sin que me dé cuenta. Por eso corro los tests después de cada uno.
+- Al extraer `buscarPersonaOLanzarErrror`, el log de "no existe" ahora es el mismo para actualizar y eliminar (antes decía "No se actualizó" y "No se eliminó"). Es solo el texto del log y ningún test lo revisa.
 
 ## Plan de tareas
 
