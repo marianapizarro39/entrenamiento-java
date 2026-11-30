@@ -80,8 +80,7 @@ public class PersonaServiceImpl implements PersonaService {
 
         String email = normalizarEmail(request.email());
 
-        // Solo hay conflicto si el email lo tiene OTRA persona
-        if (personaRepository.existsByEmailAndIdNot(email, id)) {
+        if (emailLoTieneOtraPersona(email, id)) {
             log.warn("No se actualizó la persona con id {}: el email ya lo tiene otra persona", id);
             throw new EmailYaExisteException(email);
         }
@@ -120,5 +119,9 @@ public class PersonaServiceImpl implements PersonaService {
                     log.warn("No se encontró la persona con id {}", id);
                     return new PersonaNoEncontradaException(id);
                 });
+    }
+
+    private boolean emailLoTieneOtraPersona(String email, Long id) {
+        return personaRepository.existsByEmailAndIdNot(email, id);
     }
 }
