@@ -28,7 +28,7 @@ public class PersonaServiceImpl implements PersonaService {
 
     @Override
     public PersonaResponse crear(PersonaRequest request) {
-        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        String email = normalizarEmail(request.email());
 
         if (personaRepository.existsByEmail(email)) {
             throw new EmailYaExisteException(email);
@@ -82,7 +82,7 @@ public class PersonaServiceImpl implements PersonaService {
                     return new PersonaNoEncontradaException(id);
                 });
 
-        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        String email = normalizarEmail(request.email());
 
         // Solo hay conflicto si el email lo tiene OTRA persona
         if (personaRepository.existsByEmailAndIdNot(email, id)) {
@@ -116,5 +116,9 @@ public class PersonaServiceImpl implements PersonaService {
         personaRepository.delete(persona);
 
         log.info("Persona eliminada con id {}", id);
+    }
+
+    private String normalizarEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 }
