@@ -119,3 +119,4 @@
 - **IA:** (la completo al final de la semana)
 - **Hecho:**
   - **Lunes 30:** Separé los refactorings en commits, uno por cada Extract Method, y los subí al repositorio junto con el commit de la sangría. Después actualicé la documentación de la HU-09: la tabla de code smells, el refinamiento, el README y los índices.
+  - **Martes 1:** Corrí el último test y además hice el push al repositorio.
