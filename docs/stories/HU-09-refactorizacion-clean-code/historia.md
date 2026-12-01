@@ -15,14 +15,14 @@ Capa de servicio y controladores. No se refactoriza todo el proyecto.
 
 ## Criterios de aceptación
 
-- [ ] Identifica y documenta en el PR al menos 3 code smells concretos de mi propio código, nombrados con el vocabulario del catálogo
-- [ ] Aplica al menos 3 refactorings nombrados (Extract Method, Rename, Replace Magic Number with Constant, Extract Variable...)
-- [ ] Nombres descriptivos, sin abreviaciones ni nombres de una letra
-- [ ] Sin código duplicado en la capa de servicio
-- [ ] Constantes con nombre en lugar de valores literales repetidos
-- [ ] Sin comentarios que expliquen QUÉ hace el código (se permiten los que expliquen POR QUÉ)
-- [ ] Imports sin utilizar eliminados; sin imports con asterisco
-- [ ] Los tests existentes siguen pasando sin modificación
+- [x] Identifica y documenta en el PR al menos 3 code smells concretos de mi propio código, nombrados con el vocabulario del catálogo
+- [x] Aplica al menos 3 refactorings nombrados (Extract Method, Rename, Replace Magic Number with Constant, Extract Variable...)
+- [x] Nombres descriptivos, sin abreviaciones ni nombres de una letra
+- [x] Sin código duplicado en la capa de servicio
+- [x] Constantes con nombre en lugar de valores literales repetidos
+- [x] Sin comentarios que expliquen QUÉ hace el código (se permiten los que expliquen POR QUÉ)
+- [x] Imports sin utilizar eliminados; sin imports con asterisco
+- [x] Los tests existentes siguen pasando sin modificación
 
 ## Nota
 
