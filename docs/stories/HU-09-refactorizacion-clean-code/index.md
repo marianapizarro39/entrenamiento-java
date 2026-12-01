@@ -23,7 +23,7 @@ Esta carpeta documenta la refactorización de la capa de servicio y los controla
 ## Evidencia
 
 Las capturas están en la descripción del PR #35:
-- Final de `./gradlew build` en un clon limpio del commit `<hash>`, con `BUILD SUCCESSFUL` y los 13 tests (12 del servicio y 1 de contexto) sin modificarlos.
+- Final de `./gradlew build` en un clon limpio del commit `<277896f>`, con `BUILD SUCCESSFUL` y los 13 tests (12 del servicio y 1 de contexto) sin modificarlos.
 - Resultado de `git diff main -- GestionPersonasBackend/src/test`, que no muestra nada.
 - Log de la terminal de la aplicación con el `warn` "No se encontró la persona con id N", generado con un PUT o un DELETE de un id que no existe.
 
