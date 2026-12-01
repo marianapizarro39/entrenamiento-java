@@ -13,6 +13,7 @@ Revisar mi propio código de `PersonaServiceImpl` y `PersonaController`, identif
 | 1 | Duplicate Code | `request.email().trim().toLowerCase(Locale.ROOT)` repetido en `crear` y `actualizar` | Extract Method (`normalizarEmail`) |
 | 2 | Duplicate Code | La búsqueda con `findById` + `orElseThrow` + log `warn` está repetida en `actualizar` y `eliminar` | Extract Method (`buscarPersonaOLanzarError`) |
 | 3 | Comments | El comentario "Solo hay conflicto si el email lo tiene OTRA persona" explica qué hace el `if` | Extract Method (`emailLoTieneOtraPersona`), el nombre del método reemplaza el comentario |
+| 4 | Duplicate Code | `.trim()` de `nombre` y `apellido` repetido cuatro veces: dos en `crear` y dos en `actualizar` | Extract Method (`limpiarTexto`) |
 
 ## Limpieza adicional
 
@@ -33,14 +34,15 @@ Revisar mi propio código de `PersonaServiceImpl` y `PersonaController`, identif
 
 ## Riesgos
 
-- Que un refactoring cambie el comportamiento sin que me dé cuenta. Por eso corro los tests después de cada uno.
-- Al extraer `buscarPersonaOLanzarErrror`, el log de "no existe" ahora es el mismo para actualizar y eliminar (antes decía "No se actualizó" y "No se eliminó"). Es solo el texto del log y ningún test lo revisa.
+- Que un refactoring cambie el comportamiento sin que me dé cuenta. Por eso corro los tests después de cada uno. **Resultado:** los 13 tests pasaron sin modificarlos en un clon limpio del commit `<hash>`, y `git diff main -- GestionPersonasBackend/src/test` no mostró cambios.
+- Al extraer `buscarPersonaOLanzarError`, el log de "no existe" ahora es el mismo para actualizar y eliminar (antes decía "No se actualizó" y "No se eliminó"). Es solo el texto del log y ningún test lo revisa. **Resultado:** el texto quedó "No se encontró la persona con id N", verificado en la captura de la terminal de la aplicación.
 
 ## Plan de tareas
 
 1. Refinamiento (este commit)
-2. Bitácora de la semana 9
-3. Formato con Shift + Alt + F en `PersonaController` y `PersonaServiceImpl`
+2. Bitácora: se hizo en la semana 9 (jueves 26 y viernes 27) y en la semana 10 (lunes 30)
+3. Formato con Shift + Alt + F en `PersonaController`
 4. Un commit por refactoring, con tests después de cada uno
 5. Completar la bitácora con los temas de la semana 8
 6. Marcar la DoD Nivel 3 sobre la rama subida y verificar con un clon limpio
+7. `PersonaServiceImpl` no necesitó formato, no se hizo ningún cambio de formato en esta clase
