@@ -113,10 +113,10 @@
   - **Viernes 27:** Terminé en mi equipo los refactorings de la HU-09 en `PersonaServiceImpl` y `PersonaController`. Hice el commit de la sangría, pero no pude subir los cambios al repositorio porque tuve problemas de internet.
 
 ## 📅 Semana 10 (30 noviembre - 4 diciembre)
-- **Aprendí:** (lo lleno según lo que haga esta semana)
+- **Aprendí:** Aprendí que un code smell no es un error, es una señal de que el código se puede mantener mejor. Con Extract Method corregí la duplicación y un comentario innecesario en mi servicio sin cambiar el comportamiento.
 - **No entendí todavía:** Si la HU-07 a la HU-09 eran del Sprint 2 o del Sprint 3. Ya lo entendí: cada mes es un sprint, y la HU-07 a la HU-10 son del Sprint 3. La sesión de cierre del Sprint 2 se corrió a esta semana.
-- **Busqué por mi cuenta:** (lo lleno según lo que haga esta semana)
+- **Busqué por mi cuenta:** Busqué qué son los code smells en Refactoring Guru (https://refactoring.guru/refactoring/smells), que explica cada uno con su refactoring.
 - **IA:** (la completo al final de la semana)
 - **Hecho:**
   - **Lunes 30:** Separé los refactorings en commits, uno por cada Extract Method, y los subí al repositorio junto con el commit de la sangría. Después actualicé la documentación de la HU-09: la tabla de code smells, el refinamiento, el README y los índices.
-  - **Martes 1:** Corrí el último test y además hice el push al repositorio.
+  - **Martes 1:** Corrí el último test, hice el push al repositorio e hice las correciones del PR que me dijerón.
