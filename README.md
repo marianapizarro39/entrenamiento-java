@@ -122,6 +122,7 @@ Las dependencias van hacia abajo (controller → service → repository) y se in
 | HU-04 | Registro de personas | #29 | ✅ | 2 |
 | HU-05 | Listar personas | #31 | ✅ | 2 |
 | HU-06 | Buscar persona por id | #32 | ✅ | 2 |
-| HU-07 | Actualizar persona | #33 | ✅ | 2 |
-| HU-08 | Eliminar persona | #34 | ✅ | 2 |
+| HU-07 | Actualizar persona | #33 | ✅ | 3 |
+| HU-08 | Eliminar persona | #34 | ✅ | 3 |
+| HU-09 | Refactorización Clean Code | #35 | ✅ | 3 |
 

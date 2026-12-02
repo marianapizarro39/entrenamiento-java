@@ -28,7 +28,7 @@ public class PersonaServiceImpl implements PersonaService {
 
     @Override
     public PersonaResponse crear(PersonaRequest request) {
-        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        String email = normalizarEmail(request.email());
 
         if (personaRepository.existsByEmail(email)) {
             throw new EmailYaExisteException(email);
@@ -36,8 +36,8 @@ public class PersonaServiceImpl implements PersonaService {
 
         Persona persona = new Persona(
                 null,
-                request.nombre().trim(),
-                request.apellido().trim(),
+                limpiarTexto(request.nombre()),
+                limpiarTexto(request.apellido()),
                 email,
                 request.fechaNacimiento()
         );
@@ -76,22 +76,17 @@ public class PersonaServiceImpl implements PersonaService {
     public PersonaResponse actualizar(Long id, PersonaRequest request) {
         log.info("Actualizando la persona con id {}", id);
 
-        Persona persona = personaRepository.findById(id)
-                .orElseThrow(() -> {
-                    log.warn("No se actualizó la persona con id {}: no existe", id);
-                    return new PersonaNoEncontradaException(id);
-                });
+        Persona persona = buscarPersonaOLanzarError(id);
 
-        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        String email = normalizarEmail(request.email());
 
-        // Solo hay conflicto si el email lo tiene OTRA persona
-        if (personaRepository.existsByEmailAndIdNot(email, id)) {
+        if (emailLoTieneOtraPersona(email, id)) {
             log.warn("No se actualizó la persona con id {}: el email ya lo tiene otra persona", id);
             throw new EmailYaExisteException(email);
         }
 
-        persona.setNombre(request.nombre().trim());
-        persona.setApellido(request.apellido().trim());
+        persona.setNombre(limpiarTexto(request.nombre()));
+        persona.setApellido(limpiarTexto(request.apellido()));
         persona.setEmail(email);
         persona.setFechaNacimiento(request.fechaNacimiento());
 
@@ -107,14 +102,30 @@ public class PersonaServiceImpl implements PersonaService {
     public void eliminar(Long id) {
         log.info("Eliminando la persona con id {}", id);
 
-        Persona persona = personaRepository.findById(id)
-                .orElseThrow(() -> {
-                    log.warn("No se eliminó la persona con id {}: no existe", id);
-                    return new PersonaNoEncontradaException(id);
-                });
+        Persona persona = buscarPersonaOLanzarError(id);
 
         personaRepository.delete(persona);
 
         log.info("Persona eliminada con id {}", id);
+    }
+
+    private String normalizarEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private Persona buscarPersonaOLanzarError(Long id) {
+        return personaRepository.findById(id)
+                .orElseThrow(() -> {
+                    log.warn("No se encontró la persona con id {}", id);
+                    return new PersonaNoEncontradaException(id);
+                });
+    }
+
+    private boolean emailLoTieneOtraPersona(String email, Long id) {
+        return personaRepository.existsByEmailAndIdNot(email, id);
+    }
+
+    private String limpiarTexto(String texto) {
+        return texto.trim();
     }
 }
