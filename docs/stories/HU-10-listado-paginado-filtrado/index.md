@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Estado | 🚧 En progreso |
-| Pull request | -|
+| Estado | ✅ Fusionada en `main` |
+| Pull request | #36 |
 | Rama | `feature/HU-10-listado-paginado-filtrado` |
 
 Esta carpeta documenta la historia de listar personas con filtros y paginación. Los filtros y la paginación se resuelven en la base de datos, no en memoria. El tope del parámetro `size` se vuelve a tocar en la HU-16.
@@ -11,18 +11,18 @@ Esta carpeta documenta la historia de listar personas con filtros y paginación.
 - [historia.md](historia.md): la historia y sus criterios de aceptación.
 - [refinamiento.md](refinamiento.md): lo que necesito antes, las dudas y las decisiones.
 
-## Qué piezas se van a tocar
+## Qué piezas se tocaron
 
-| Pieza | Qué se hace |
+| Pieza | Qué se hizo |
 |---|---|
-| Repositorio | `PersonaRepository` también extiende `JpaSpecificationExecutor<Persona>`, para poder combinar filtros opcionales. |
-| Excepciones | Una excepción nueva para filtros inválidos (por ejemplo edad mínima mayor que la máxima) que responde 400. |
-| DTO | Un DTO con los filtros y otro para la respuesta paginada (`content`, `totalElements`, `totalPages`, `number`, `size`). |
-| Servicio | `listar` arma la `Specification` con los filtros que vengan y consulta con `Pageable`. Lleva `@Transactional(readOnly = true)` y un log INFO con la página y el tamaño, sin datos personales. |
+| Repositorio | `PersonaRepository` también extiende `JpaSpecificationExecutor<Persona>` y los filtros viven en `PersonaSpecifications`. Se quitó `findAllByOrderByApellidoAsc`, porque el orden ahora lo manda el `Pageable`. |
+| Excepciones | `FiltroInvalidoException` para filtros inválidos (edad negativa, edad mínima mayor que la máxima, `sort` no permitido), que responde 400. |
+| DTO | `PersonaFiltro` con los filtros y `PaginaResponse` para la respuesta paginada (`content`, `totalElements`, `totalPages`, `number`, `size`). |
+| Servicio | `listar` arma la `Specification` con los filtros que vengan, valida el `sort`, limita `size` a 100 y consulta con `Pageable`. Lleva `@Transactional(readOnly = true)` y un log INFO con la página y el tamaño, sin datos personales. |
 | Controlador | `GET /api/personas` recibe los filtros y el `Pageable`, y devuelve 200 con la página. |
-| `GlobalExceptionHandler` | Agrego la traducción de la excepción nueva a un 400 con el mismo formato de las otras historias. |
-| Migraciones | Por ahora ninguna, porque el esquema no cambia. Reviso si hace falta un índice. |
-| Test del servicio | Sin filtros, con filtro, página vacía, `size` por encima del máximo y rango de edad inválido. |
+| `GlobalExceptionHandler` | Traduce la excepción nueva a un 400 con el mismo formato de las otras historias, y el handler de tipo inválido ahora indica el nombre del parámetro. |
+| Migraciones | Ninguna, porque el esquema no cambia. Los índices se revisan cuando haya datos suficientes. |
+| Tests | `PersonaServiceTest`: se reemplazaron los dos tests viejos de `listar` por los de esta historia. |
 
 ## Evidencia
 
@@ -31,5 +31,6 @@ Las capturas van en la descripción del PR (pendiente):
 - Petición con filtros combinados (nombre parcial con otra capitalización y rango de edad).
 - Página vacía.
 - Petición con `size` por encima del máximo.
+- Peticiones inválidas (400): edad negativa, rango invertido, `sort` no permitido y `edadMinima=abc`.
 - Log de la terminal con el SQL generado (`WHERE`, `ORDER BY`, `LIMIT` y `OFFSET`).
-- Resultado de los tests y el build.
+- Resultado de los tests y el build en un clon limpio.
