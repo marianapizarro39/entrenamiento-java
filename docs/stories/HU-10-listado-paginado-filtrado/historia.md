@@ -10,14 +10,15 @@
 
 ## Criterios de aceptación
 
-- [ ] `GET /api/personas` admite los parámetros de consulta: `?nombre=&apellido=&edadMinima=&edadMaxima=&page=&size=&sort=`
-- [ ] Búsqueda por nombre y apellido: parcial e insensible a mayúsculas
-- [ ] Búsqueda por rango de edad
-- [ ] Todos los filtros son opcionales y combinables
-- [ ] `size` tiene un máximo (por ejemplo 100) para proteger el servidor
-- [ ] Retorna metadatos: `totalElements`, `totalPages`, `number`, `size`
-- [ ] Los filtros y la paginación se ejecutan **en la base de datos** (se muestra el SQL con `WHERE`, `ORDER BY`, `LIMIT` y `OFFSET`)
-- [ ] Tests: sin filtros, con filtro, página vacía, `size` por encima del máximo
+- [x] `GET /api/personas` admite los parámetros de consulta: `?nombre=&apellido=&edadMinima=&edadMaxima=&page=&size=&sort=`
+- [x] Búsqueda por nombre y apellido: parcial e insensible a mayúsculas
+- [x] Búsqueda por rango de edad
+- [x] Todos los filtros son opcionales y combinables
+- [x] `size` tiene un máximo de 100 para proteger el servidor: si piden más, se aplica el máximo
+- [x] Retorna metadatos: `totalElements`, `totalPages`, `number`, `size`
+- [x] Los filtros inválidos (edad negativa, edad mínima mayor que la máxima, `sort` no permitido) responden 400
+- [x] Los filtros y la paginación se ejecutan **en la base de datos** (se muestra el SQL con `WHERE`, `ORDER BY`, `LIMIT` y `OFFSET`)
+- [x] Tests: sin filtros, con filtro, página vacía, `size` por encima del máximo y filtros inválidos
 
 ## Notas de implementación
 
