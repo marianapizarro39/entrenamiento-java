@@ -1,0 +1,8 @@
+package co.ceiba.gestionpersonas.exception;
+
+public class FiltroInvalidoException extends RuntimeException {
+
+    public FiltroInvalidoException(String mensaje) {
+        super(mensaje);
+    }
+}
