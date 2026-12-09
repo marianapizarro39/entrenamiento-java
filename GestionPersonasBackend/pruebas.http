@@ -94,7 +94,7 @@ Content-Type: application/json
   "fechaNacimiento": "1998-05-14"
 }
 
-### Listar personas: ordenadas por apellido (200)
+### Listar personas: ordenadas por apellido, desde la HU-10 devuelve una pagina (200)
 GET {{baseUrl}}/api/personas
 
 ### Buscar persona por id: existe (200)
@@ -244,3 +244,58 @@ DELETE {{baseUrl}}/api/personas/99999
 
 ### Eliminar persona: id inválido (400)
 DELETE {{baseUrl}}/api/personas/abc
+
+
+### ===== HU-10: Listado paginado y filtrado =====
+
+### HU-10 preparacion (opcional): crear a Camila para tener datos variados
+POST {{baseUrl}}/api/personas
+Content-Type: application/json
+
+{
+  "nombre": "Camila",
+  "apellido": "Ossa",
+  "email": "camila.ossa@correo.com",
+  "fechaNacimiento": "2000-07-15"
+}
+
+### HU-10 preparacion (opcional): crear a Santiago
+POST {{baseUrl}}/api/personas
+Content-Type: application/json
+
+{
+  "nombre": "Santiago",
+  "apellido": "Cano",
+  "email": "santiago.cano@correo.com",
+  "fechaNacimiento": "2006-08-18"
+}
+
+### Listar personas: sin filtros (200 con totalElements, totalPages, number y size)
+GET {{baseUrl}}/api/personas
+
+### Listar personas: filtros combinados, nombre parcial con otra capitalizacion y rango de edad (200)
+GET {{baseUrl}}/api/personas?nombre=CAM&edadMinima=18&edadMaxima=30
+
+### Listar personas: solo por apellido (200)
+GET {{baseUrl}}/api/personas?apellido=ossa
+
+### Listar personas: paginacion y orden, paginas de 2 por fecha de nacimiento descendente (200)
+GET {{baseUrl}}/api/personas?page=0&size=2&sort=fechaNacimiento,desc
+
+### Listar personas: pagina vacia (200 con content [])
+GET {{baseUrl}}/api/personas?page=99
+
+### Listar personas: size por encima del maximo (200, el size de la respuesta es 100)
+GET {{baseUrl}}/api/personas?size=500
+
+### Listar personas: rango de edad invalido (400)
+GET {{baseUrl}}/api/personas?edadMinima=40&edadMaxima=20
+
+### Listar personas: edad negativa (400)
+GET {{baseUrl}}/api/personas?edadMinima=-5
+
+### Listar personas: sort con un campo que no existe (400)
+GET {{baseUrl}}/api/personas?sort=xyz
+
+### Listar personas: parametro con tipo invalido (400)
+GET {{baseUrl}}/api/personas?edadMinima=abc
