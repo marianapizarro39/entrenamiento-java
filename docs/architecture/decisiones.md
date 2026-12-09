@@ -173,8 +173,42 @@ Aquí dejo las decisiones generales que he tomado en el proyecto de gestión de 
 
 **Lo que no cambié:** `buscarPorId` sigue con su propio `findById` y `orElseThrow`, sin usar `buscarPersonaOLanzarError`. Ese método solo lee y no escribe log, y si lo usaba iba a agregar un log que antes no existía. Lo único que cambió fue el texto del log cuando no existe la persona: ahora es el mismo para actualizar y eliminar.
 
+## 25. Specification para los filtros opcionales
+
+**Decisión:** en la HU-10 combino los filtros con `Specification`. Para eso `PersonaRepository` también extiende `JpaSpecificationExecutor<Persona>`, y cada filtro es una pieza pequeña en `PersonaSpecifications`.
+
+**Por qué:** vi tres caminos: consultas derivadas, un `@Query` con `(:param IS NULL OR ...)` o `Specification`. Con consultas derivadas habría que hacer un método por cada combinación, y con 4 filtros opcionales son demasiados. El `@Query` funciona, pero queda largo y difícil de leer con el `lower` y el `like`. Con `Specification` el servicio solo suma las piezas de los filtros que llegan con valor, y si aparece otro filtro se agrega una pieza más sin tocar las demás. El detalle está en `docs/stories/`.
+
+## 26. La edad se filtra con la fecha de nacimiento
+
+**Decisión:** `Persona` no guarda la edad sino `fechaNacimiento`, así que `edadMinima` y `edadMaxima` las convierto en una fecha límite y filtro con eso en la base de datos.
+
+**Por qué:** si calculara la edad en Java tendría que traer todas las personas a memoria, que es justo lo que la historia quiere evitar. Tampoco quise guardar la edad como columna, porque habría que mantenerla actualizada cada cumpleaños. Con la fecha el filtro va en el `WHERE`.
+
+## 27. Tope para el tamaño de página
+
+**Decisión:** `size` tiene un máximo de 100. Si el cliente pide más, el servicio lo baja a 100 sin devolver error. Por defecto son 10 registros por página, ordenados por apellido.
+
+**Por qué:** el cliente controla el `size`, y de eso depende cuánto trabajo hace el servidor. Sin tope, alguien podría pedir una página enorme y tumbar el servicio (denegación de servicio). Esto se vuelve a revisar en la HU-16.
+
+## 28. Filtros y orden inválidos responden 400
+
+**Decisión:** creé `FiltroInvalidoException`, que el `GlobalExceptionHandler` convierte en un 400 con el mismo formato de las otras historias. Se lanza cuando la edad es negativa, cuando la edad mínima es mayor que la máxima y cuando el campo de `sort` no está en la lista permitida (`id`, `nombre`, `apellido`, `email`, `fechaNacimiento`). Además el handler de tipo inválido ahora dice el nombre del parámetro, para que sirva también con `?edadMinima=abc`.
+
+**Por qué:** con un `sort` que no existe Spring lanza un error que sale como 500, y un 500 le dice al cliente que el fallo es del servidor cuando es suyo. Primero intenté capturar `PropertyReferenceException` en el handler, pero esa clase no se resolvía con mi versión de Spring Boot. Validar el campo contra una lista permitida en el servicio es más claro y funciona en cualquier versión.
+
+## 29. El orden pasa de una consulta fija al Pageable
+
+**Decisión:** en la HU-10 quité `findAllByOrderByApellidoAsc` del repositorio. Ahora el orden lo manda el `Pageable` (el parámetro `sort` de la petición) y, si no viene, el listado sigue ordenado por apellido. Así corrijo lo que decidí en la 19.
+
+**Por qué:** la decisión 19 resolvía el orden con una consulta fija, que sirve cuando siempre se ordena por apellido. Con filtros y paginación, el cliente puede pedir otro orden, y una consulta fija no lo permite. Lo que se mantiene de la 19 es la idea de fondo: el orden lo hace la base de datos con un `ORDER BY` y no Java, y lo verifico con `show-sql` como antes.
+
+**Lo que cambió en los tests:** los dos tests viejos de `listar` (con datos y sin datos), que usaban `findAllByOrderByApellidoAsc`, los reemplacé por los de la HU-10. Es un cambio de comportamiento y no una refactorización, así que no contradice la decisión 24.
+
 ## ⏳ Decisiones pendientes
 
 Estas todavía no las he tomado porque no llegan hasta las próximas historias:
 
 - Más tests: tests del controller (@WebMvcTest y MockMvc) en la HU-12: casos de la HU-06, la HU-07 y el 204/404 del DELETE.
+
+- Índices en la base de datos para las columnas filtradas (nombre, apellido y fecha de nacimiento): la HU-10 no cambia el esquema, así que lo reviso cuando haya datos suficientes para ver la diferencia.
