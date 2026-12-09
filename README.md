@@ -125,4 +125,5 @@ Las dependencias van hacia abajo (controller → service → repository) y se in
 | HU-07 | Actualizar persona | #33 | ✅ | 3 |
 | HU-08 | Eliminar persona | #34 | ✅ | 3 |
 | HU-09 | Refactorización Clean Code | #35 | ✅ | 3 |
+| HU-10 | Listado paginado y filtrado | #36 | ✅ | 3 |
 
