@@ -68,9 +68,11 @@ public class PersonaServiceImpl implements PersonaService {
         validarFiltro(filtro);
         validarOrden(pageable.getSort());
 
-        // el cliente no puede pedir más de TAMANO_MAXIMO registros por página
         int tamano = Math.min(pageable.getPageSize(), TAMANO_MAXIMO);
-        Pageable pageableSeguro = PageRequest.of(pageable.getPageNumber(), tamano, pageable.getSort());
+        Sort ordenConDesempate = pageable.getSort().getOrderFor("id")!= null
+                ? pageable.getSort()
+                : pageable.getSort().and(Sort.by("id"));
+        Pageable pageableSeguro = PageRequest.of(pageable.getPageNumber(), tamano, ordenConDesempate);
 
         log.info("Listando personas, página {} con tamaño {}",
                 pageableSeguro.getPageNumber(), pageableSeguro.getPageSize());
