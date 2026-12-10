@@ -199,16 +199,22 @@ Aquí dejo las decisiones generales que he tomado en el proyecto de gestión de 
 
 ## 29. El orden pasa de una consulta fija al Pageable
 
-**Decisión:** en la HU-10 quité `findAllByOrderByApellidoAsc` del repositorio. Ahora el orden lo manda el `Pageable` (el parámetro `sort` de la petición) y, si no viene, el listado sigue ordenado por apellido. Así corrijo lo que decidí en la 19.
+**Decisión:** en la HU-10 quité `findAllByOrderByApellidoAsc` del repositorio. Ahora el orden lo manda el `Pageable` (el parámetro `sort` de la petición) y, si no viene, el listado sigue ordenado por apellido. Al final del orden siempre agrego `id` como desempate con `Sort.and`, también cuando el cliente manda su propio `sort`; si ya pidió `sort=id`, no lo repito. Así corrijo lo que decidí en la 19.
 
-**Por qué:** la decisión 19 resolvía el orden con una consulta fija, que sirve cuando siempre se ordena por apellido. Con filtros y paginación, el cliente puede pedir otro orden, y una consulta fija no lo permite. Lo que se mantiene de la 19 es la idea de fondo: el orden lo hace la base de datos con un `ORDER BY` y no Java, y lo verifico con `show-sql` como antes.
+**Por qué:** la decisión 19 resolvía el orden con una consulta fija, que sirve cuando siempre se ordena por apellido. Con filtros y paginación, el cliente puede pedir otro orden, y una consulta fija no lo permite. Lo que se mantiene de la 19 es la idea de fondo: el orden lo hace la base de datos con un `ORDER BY` y no Java, y lo verifico con `show-sql` como antes. El desempate por `id` es porque, si dos personas tienen el mismo apellido y quedan en el límite entre dos páginas, la base de datos no garantiza en qué orden las devuelve: una podría salir repetida en las dos páginas y la otra no salir en ninguna.
 
-**Lo que cambió en los tests:** los dos tests viejos de `listar` (con datos y sin datos), que usaban `findAllByOrderByApellidoAsc`, los reemplacé por los de la HU-10. Es un cambio de comportamiento y no una refactorización, así que no contradice la decisión 24.
+**Lo que cambió en los tests:** los dos tests viejos de `listar` (con datos y sin datos), que usaban `findAllByOrderByApellidoAsc`, los reemplacé por los de la HU-10. Agregué un test con `ArgumentCaptor` que comprueba que el `Sort` que llega al repositorio termina en `id`. Es un cambio de comportamiento y no una refactorización, así que no contradice la decisión 24.
 
 ## ⏳ Decisiones pendientes
 
 Estas todavía no las he tomado porque no llegan hasta las próximas historias:
 
-- Más tests: tests del controller (@WebMvcTest y MockMvc) en la HU-12: casos de la HU-06, la HU-07 y el 204/404 del DELETE.
+- Más tests: tests del controller (@WebMvcTest y MockMvc) en la HU-12: casos de la HU-06, la HU-07 y el 204/404 del DELETE, y el orden por defecto (por apellido) y el tamaño por defecto de 10 del listado. Hoy ningún test los ve, porque están en el `@PageableDefault` del controller y los tests del servicio le pasan un `PageRequest` directamente.
 
 - Índices en la base de datos para las columnas filtradas (nombre, apellido y fecha de nacimiento): la HU-10 no cambia el esquema, así que lo reviso cuando haya datos suficientes para ver la diferencia.
+
+- Comodines `%` y `_` en los filtros de nombre y apellido: hoy se interpretan como comodines de `LIKE` y no se escapan. No lo implementé en la HU-10.
+
+- Logs en `crear` y `buscarPorId`: hoy no tienen log y falta decidir si conviene agregarlo (duda de la HU-09).
+
+- `Persona.java` importa `jakarta.persistence.*` con asterisco: falta cambiarlo por imports explícitos, como hice en el controller (duda de la HU-09).

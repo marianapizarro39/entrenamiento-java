@@ -26,7 +26,7 @@ Esta carpeta documenta la historia de listar personas con filtros y paginación.
 
 ## Evidencia
 
-Las capturas van en la descripción del PR (pendiente):
+Las capturas van en la descripción del PR #36:
 - Petición sin filtros (200 con los metadatos de paginación).
 - Petición con filtros combinados (nombre parcial con otra capitalización y rango de edad).
 - Página vacía.

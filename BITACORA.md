@@ -119,7 +119,8 @@
   - Estimación ágil: cómo estimar una historia comparándola con una que ya hice, usando el Sistema de Estimación de mi plan.
   - Pageable, Page y Specification: el listado se entrega por páginas (Pageable y Page) y los filtros opcionales se arman como piezas pequeñas con Specification.
   - Que si algo se me va a correr, es mejor avisarle a Esteban antes de la hora y decirle exactamente qué temas quiero reforzar.
-- **No entendí todavía:** Si la HU-07 a la HU-09 eran del Sprint 2 o del Sprint 3. Ya lo entendí: cada mes es un sprint, y la HU-07 a la HU-10 son del Sprint 3. Me falta reforzar ProblemDetail y la depuración con breakpoints.
+  - Que cada mes es un sprint, y que la HU-07 a la HU-10 son del Sprint 3.
+- **No entendí todavía:** Me falta reforzar ProblemDetail y la depuración con breakpoints.
 - **Busqué por mi cuenta:** Qué son los code smells en Refactoring Guru (https://refactoring.guru/refactoring/smells), logging en Spring Boot y la documentación de Pageable, Page y Specification.
 - **IA:** No utilicé la IA en la HU-08 ni en el código de la HU-09. Lo que verifiqué yo: respuestas 201, 204, 404 y 400 en pruebas.http, que los tests pasen y que el código no presente errores.
 - **Hecho:**
@@ -137,8 +138,10 @@
   - Que Hibernate 6 con PostgreSQL no escribe `LIMIT` sino `offset ? rows fetch first ? rows only`, y que los `?` son parámetros enviados por separado.
 - **No entendí todavía:** Nada pendiente de la HU-10. Sigo reforzando ProblemDetail y la depuración con breakpoints.
 - **Busqué por mi cuenta:** Por qué Hibernate muestra `offset ? rows fetch first ? rows only` en lugar de `LIMIT`.
-- **IA:** No utilicé la IA en la HU-10. Lo que verifiqué yo: Peticiones, que los filtros funciones en ambos sentidos, SQL en la terminal, clon limpio y que el código no presente errores.
+- **IA:** No utilicé la IA en la HU-10. Lo que verifiqué yo: peticiones, que los filtros funcionen en ambos sentidos, SQL en la terminal, clon limpio y que el código no presente errores.
 - **Hecho:**
   - **Lunes 7:** Terminé todo el código de la HU-10. Me faltaban las pruebas y el push final.
   - **Martes 8:** Festivo.
   - **Miércoles 9:** Terminé la HU-10: corrí las pruebas, hice los commits finales (`application.yml`, documentación y README) y el push. Tomé las capturas en Insomnia y en la terminal (9 casos), hice el clon limpio, comprobé que el hash coincide, el `BUILD SUCCESSFUL` y los tests en el navegador. Completé la descripción del PR.
+  - **Jueves 10:** Apliqué los ajustes de la revisión en el PR #36: desempate por `id` con sus tests, `show-sql` fuera del `application.yml`, capturas nuevas, clon limpio (`64770c8`) y correcciones de la documentación.
+

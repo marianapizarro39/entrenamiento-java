@@ -9,7 +9,7 @@ Que `GET /api/personas` deje de traer toda la tabla y devuelva una página de re
 ## Decisiones
 
 1. **Cómo combinar filtros opcionales.** Comparé tres caminos: un `@Query` con `(:param IS NULL OR ...)`, una `Specification` y consultas derivadas separadas. Me quedo con `Specification` porque cada filtro es una pieza independiente que solo se agrega si el parámetro viene, y agregar un filtro nuevo no obliga a escribir más métodos. El `@Query` con condiciones nulas se vuelve difícil de leer y, según la base de datos, puede fallar con parámetros nulos. Las consultas derivadas separadas se multiplican con cada combinación. Queda registrado en decisiones.md (decisión 25).
-2. **Búsqueda por texto.** `nombre` y `apellido` buscan coincidencia parcial sin distinguir mayúsculas, con `lower(campo) like %valor%`. Escapo los comodines `%` y `_` que escriba el cliente para que se busquen como texto normal.
+2. **Búsqueda por texto.** `nombre` y `apellido` buscan coincidencia parcial sin distinguir mayúsculas, con `lower(campo) like %valor%`. Por ahora no escapo los comodines: un `%` o un `_` que escriba el cliente en `nombre` o `apellido` funcionan como comodines de `LIKE` y no como texto normal. Lo dejé anotado en las decisiones pendientes.
 3. **Rango de edad.** `Persona` guarda `fechaNacimiento` y no la edad, así que `edadMinima` y `edadMaxima` se convierten en una fecha límite y el filtro va en el `WHERE`, sin traer datos a memoria (decisión 26). Son inclusivos y cada uno funciona solo o juntos. Si la edad es negativa o la mínima es mayor que la máxima, responde 400.
 4. **Paginación.** `page` empieza en 0, `size` por defecto es 10 y el máximo es 100, para que el cliente no pueda pedir una cantidad que sobrecargue el servidor. Si piden más de 100, el servicio lo baja a 100 sin devolver error (decisión 27). Se retoma en la HU-16.
 5. **Orden.** El orden lo manda el `Pageable` (parámetro `sort`), no una consulta fija: por eso quité `findAllByOrderByApellidoAsc` y corregí la decisión 19 (decisión 29). `sort` solo acepta `id`, `nombre`, `apellido`, `email` y `fechaNacimiento`. Si piden otro campo, responde 400 en lugar de dejar que explote con un 500 (decisión 28). Por defecto ordena por `apellido` y siempre agrego `id` como desempate para que el orden no cambie entre páginas.
@@ -39,7 +39,7 @@ Que `GET /api/personas` deje de traer toda la tabla y devuelva una página de re
 - [x] 1. Crear la rama desde `main`
 - [x] 2. Hacer que `PersonaRepository` extienda `JpaSpecificationExecutor<Persona>`
 - [x] 3. Crear las especificaciones de nombre, apellido y rango de edad
-- [x] 4. Crear el DTO de filtros y el de respuesta paginada, con sus validaciones
+- [x] 4. Crear el DTO de filtros y el de respuesta paginada (las validaciones del filtro quedaron en `validarFiltro`, en el servicio)
 - [x] 5. Agregar `listar(filtros, pageable)` en el service con `@Transactional(readOnly = true)` y el log
 - [x] 6. Actualizar el endpoint `GET /api/personas` en el controller
 - [x] 7. Aplicar el máximo de `size` y la lista permitida de `sort` en el servicio

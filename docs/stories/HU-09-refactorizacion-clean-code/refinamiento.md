@@ -34,7 +34,7 @@ Revisar mi propio código de `PersonaServiceImpl` y `PersonaController`, identif
 
 ## Riesgos
 
-- Que un refactoring cambie el comportamiento sin que me dé cuenta. Por eso corro los tests después de cada uno. **Resultado:** los 13 tests pasaron sin modificarlos en un clon limpio del commit `<546cc7c>`, y `git diff main -- GestionPersonasBackend/src/test` no mostró cambios.
+- Que un refactoring cambie el comportamiento sin que me dé cuenta. Por eso corro los tests después de cada uno. **Resultado:** los 13 tests pasaron sin modificarlos en un clon limpio del commit `546cc7c`, y `git diff main -- GestionPersonasBackend/src/test` no mostró cambios.
 - Al extraer `buscarPersonaOLanzarError`, el log de "no existe" ahora es el mismo para actualizar y eliminar (antes decía "No se actualizó" y "No se eliminó"). Es solo el texto del log y ningún test lo revisa. **Resultado:** el texto quedó "No se encontró la persona con id N", verificado en la captura de la terminal de la aplicación.
 
 ## Plan de tareas
