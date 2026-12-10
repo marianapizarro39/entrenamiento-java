@@ -154,6 +154,47 @@ class PersonaServiceTest {
     }
 
     @Test
+    void listar_conSort_agregaIdComoUltimoCriterioDeOrden() {
+        when(personaRepository.findAll(ArgumentMatchers.<Specification<Persona>>any(), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of()));
+
+        personaService.listar(new PersonaFiltro(null, null, null, null),
+                PageRequest.of(0, 10, Sort.by("apellido")));
+
+        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
+        verify(personaRepository).findAll(ArgumentMatchers.<Specification<Persona>>any(), captor.capture());
+        List<Sort.Order> ordenes = captor.getValue().getSort().toList();
+        assertEquals(2, ordenes.size());
+        assertEquals("apellido", ordenes.get(0).getProperty());
+        assertEquals("id", ordenes.get(1).getProperty());
+    }
+
+    @Test
+    void listar_conSortPorId_noDuplicaElIdYRespetaLaDireccion() {
+        when(personaRepository.findAll(ArgumentMatchers.<Specification<Persona>>any(), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of()));
+
+        personaService.listar(new PersonaFiltro(null, null, null, null),
+                PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "id")));
+
+        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
+        verify(personaRepository).findAll(ArgumentMatchers.<Specification<Persona>>any(), captor.capture());
+        List<Sort.Order> ordenes = captor.getValue().getSort().toList();
+        assertEquals(1, ordenes.size());
+        assertEquals(Sort.Direction.DESC, ordenes.get(0).getDirection());
+    }
+
+    @Test
+    void listar_conEdadNegativa_lanzaFiltroInvalidoYNoConsulta() {
+        PersonaFiltro filtro = new PersonaFiltro(null, null, null, -20);
+
+        assertThrows(FiltroInvalidoException.class,
+                () -> personaService.listar(filtro, PageRequest.of(0, 10)));
+        verify(personaRepository, never())
+                .findAll(ArgumentMatchers.<Specification<Persona>>any(), any(Pageable.class));
+    }
+
+    @Test
     void listar_conEdadMinimaMayorQueLaMaxima_lanzaFiltroInvalidoYNoConsulta() {
         PersonaFiltro filtro = new PersonaFiltro(null, null, 40, 20);
 
