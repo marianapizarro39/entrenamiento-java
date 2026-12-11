@@ -104,33 +104,109 @@ Mensajes posibles:
 
 ## GET /api/personas
 
-Lista todas las personas registradas, ordenadas por apellido.
+Lista las personas registradas con filtros opcionales y paginación. Los filtros, el orden y la paginación se resuelven en la base de datos.
 
-**200**: la lista de personas. Cada elemento tiene los mismos campos que la respuesta de `POST /api/personas`.
+### Parámetros
+
+Todos son opcionales y se pueden combinar.
+
+| Parámetro | Tipo | Descripción |
+|-----------|------|-------------|
+| `nombre` | texto | Búsqueda parcial, sin importar mayúsculas ni minúsculas |
+| `apellido` | texto | Búsqueda parcial, sin importar mayúsculas ni minúsculas |
+| `edadMinima` | número | Edad mínima, incluida. No puede ser negativa |
+| `edadMaxima` | número | Edad máxima, incluida. No puede ser negativa |
+| `page` | número | Página, empieza en 0. Por defecto 0 |
+| `size` | número | Cantidad de personas por página. Por defecto 10, máximo 100 |
+| `sort` | texto | Campo y dirección, por ejemplo `sort=apellido,desc`. Por defecto `apellido` |
+
+Campos permitidos para `sort`: `id`, `nombre`, `apellido`, `email` y `fechaNacimiento`. La edad no se guarda como columna, así que para ordenar por edad se usa `fechaNacimiento` (ascendente va del más viejo al más joven).
+
+### Respuestas
+
+**200**: la página pedida. `content` trae las personas, que tienen los mismos campos que la respuesta de `POST /api/personas`.
 
 ```json
-[
-  {
-    "id": 2,
-    "nombre": "Santiago",
-    "apellido": "Cano",
-    "email": "cano@correo.com",
-    "fechaNacimiento": "2006-08-18"
-  },
-  {
-    "id": 1,
-    "nombre": "Ana",
-    "apellido": "Gómez",
-    "email": "ana.gomez@correo.com",
-    "fechaNacimiento": "1998-05-14"
-  }
-]
+{
+  "content": [
+    {
+      "id": 2,
+      "nombre": "Santiago",
+      "apellido": "Cano",
+      "email": "cano@correo.com",
+      "fechaNacimiento": "2006-08-18"
+    },
+    {
+      "id": 1,
+      "nombre": "Ana",
+      "apellido": "Gómez",
+      "email": "ana.gomez@correo.com",
+      "fechaNacimiento": "1998-05-14"
+    }
+  ],
+  "totalElements": 2,
+  "totalPages": 1,
+  "number": 0,
+  "size": 10
+}
 ```
 
-Si no hay personas registradas, la respuesta sigue siendo **200** con una lista vacía. No es un error.
+| Campo | Qué es |
+|-------|--------|
+| `totalElements` | Total de personas que cumplen los filtros, sin contar la paginación |
+| `totalPages` | Total de páginas con ese `size` |
+| `number` | Número de la página devuelta (empieza en 0) |
+| `size` | Tamaño de página que se usó |
+
+Si ninguna persona cumple los filtros, o la página pedida no existe, la respuesta sigue siendo **200** con `content` vacío. No es un error.
 
 ```json
-[]
+{
+  "content": [],
+  "totalElements": 0,
+  "totalPages": 0,
+  "number": 0,
+  "size": 10
+}
+```
+
+Si `size` es mayor que 100 no hay error: el servidor lo baja a 100 y el campo `size` de la respuesta lo muestra.
+
+**400 Bad Request**: la edad es negativa, la edad mínima es mayor que la máxima o el campo de `sort` no existe.
+
+```json
+{
+  "status": 400,
+  "mensaje": "La edad mínima no puede ser mayor que la edad máxima",
+  "errores": []
+}
+```
+
+Mensajes posibles:
+
+| Cuándo | Mensaje |
+|--------|---------|
+| Edad negativa | La edad no puede ser negativa |
+| `edadMinima` mayor que `edadMaxima` | La edad mínima no puede ser mayor que la edad máxima |
+| `sort` con un campo que no existe | El campo para ordenar no es válido: xyz |
+
+**400 Bad Request**: un parámetro tiene un tipo inválido, por ejemplo `?edadMinima=abc`.
+
+```json
+{
+  "status": 400,
+  "mensaje": "El parámetro 'edadMinima' tiene un valor no válido",
+  "errores": []
+}
+```
+
+### Ejemplos
+
+```
+GET /api/personas
+GET /api/personas?nombre=cam&apellido=OSSA
+GET /api/personas?edadMinima=18&edadMaxima=30
+GET /api/personas?nombre=cam&edadMinima=18&page=0&size=5&sort=fechaNacimiento,desc
 ```
 
 ## GET /api/personas/{id}
@@ -164,7 +240,7 @@ Busca una persona por su identificador.
 ```json
 {
   "status": 400,
-  "mensaje": "El id debe ser un número válido",
+  "mensaje": "El parámetro 'id' tiene un valor no válido",
   "errores": []
 }
 ```
@@ -205,7 +281,7 @@ Los campos y las reglas son los mismos de `POST /api/personas`. El id sale siemp
 ```json
 {
   "status": 400,
-  "mensaje": "El id debe ser un número válido",
+  "mensaje": "El parámetro 'id' tiene un valor no válido",
   "errores": []
 }
 ```
@@ -251,7 +327,7 @@ Elimina una persona. La eliminación es definitiva: la persona se borra de la ba
 ```json
 {
   "status": 400,
-  "mensaje": "El id debe ser un número válido",
+  "mensaje": "El parámetro 'id' tiene un valor no válido",
   "errores": []
 }
 ```

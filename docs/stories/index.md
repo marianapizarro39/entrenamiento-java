@@ -11,3 +11,4 @@
 | [HU-07: Actualizar persona](HU-07-actualizar-persona/index.md) | #33 | ✅ |
 | [HU-08: Eliminar persona](HU-08-eliminar-persona/index.md) | #34 | ✅ |
 | [HU-09: Refactorización Clean Code](HU-09-refactorizacion-clean-code/index.md) | #35 | ✅ |
+| [HU-10: Listado, paginado y filtrado](HU-10-listado-paginado-filtrado/index.md) | #36 | ✅ |

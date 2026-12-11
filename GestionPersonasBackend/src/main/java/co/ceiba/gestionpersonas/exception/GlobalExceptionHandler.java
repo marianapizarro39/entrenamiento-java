@@ -59,12 +59,22 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(respuesta);
     }
 
-    // el id de la URL no es un número, por ejemplo /api/personas/abc
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<ErrorResponse> manejarIdInvalido(MethodArgumentTypeMismatchException ex) {
+    @ExceptionHandler(FiltroInvalidoException.class)
+    public ResponseEntity<ErrorResponse> manejarFiltroInvalido(FiltroInvalidoException ex) {
         ErrorResponse respuesta = new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
-                "El id debe ser un número válido",
+                ex.getMessage(),
+                List.of()
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(respuesta);
+    }
+
+    // un parámetro de la URL no tiene el tipo esperado, por ejemplo /api/personas/abc o ?edadMinima=abc
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> manejarParametroInvalido(MethodArgumentTypeMismatchException ex) {
+        ErrorResponse respuesta = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                "El parámetro '" + ex.getName() + "' tiene un valor no válido",
                 List.of()
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(respuesta);

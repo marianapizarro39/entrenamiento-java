@@ -113,10 +113,35 @@
   - **Viernes 27:** Terminé en mi equipo los refactorings de la HU-09 en `PersonaServiceImpl` y `PersonaController`. Hice el commit de la sangría, pero no pude subir los cambios al repositorio porque tuve problemas de internet.
 
 ## 📅 Semana 10 (30 noviembre - 4 diciembre)
-- **Aprendí:** Aprendí que un code smell no es un error, es una señal de que el código se puede mantener mejor. Con Extract Method corregí la duplicación y un comentario innecesario en mi servicio sin cambiar el comportamiento.
-- **No entendí todavía:** Si la HU-07 a la HU-09 eran del Sprint 2 o del Sprint 3. Ya lo entendí: cada mes es un sprint, y la HU-07 a la HU-10 son del Sprint 3. La sesión de cierre del Sprint 2 se corrió a esta semana.
-- **Busqué por mi cuenta:** Busqué qué son los code smells en Refactoring Guru (https://refactoring.guru/refactoring/smells), que explica cada uno con su refactoring.
-- **IA:** (la completo al final de la semana)
+- **Aprendí:**
+  - Que un code smell no es un error, es una señal de que el código se puede mantener mejor. Con Extract Method corregí la duplicación y un comentario innecesario en mi servicio sin cambiar el comportamiento.
+  - Logging: los niveles info, warn y error y cómo se usa el Logger en Spring Boot, y en qué métodos conviene agregar logs (crear y buscarPorId).
+  - Estimación ágil: cómo estimar una historia comparándola con una que ya hice, usando el Sistema de Estimación de mi plan.
+  - Pageable, Page y Specification: el listado se entrega por páginas (Pageable y Page) y los filtros opcionales se arman como piezas pequeñas con Specification.
+  - Que si algo se me va a correr, es mejor avisarle a Esteban antes de la hora y decirle exactamente qué temas quiero reforzar.
+  - Que cada mes es un sprint, y que la HU-07 a la HU-10 son del Sprint 3.
+- **No entendí todavía:** Me falta reforzar ProblemDetail y la depuración con breakpoints.
+- **Busqué por mi cuenta:** Qué son los code smells en Refactoring Guru (https://refactoring.guru/refactoring/smells), logging en Spring Boot y la documentación de Pageable, Page y Specification.
+- **IA:** No utilicé la IA en la HU-08 ni en el código de la HU-09. Lo que verifiqué yo: respuestas 201, 204, 404 y 400 en pruebas.http, que los tests pasen y que el código no presente errores.
 - **Hecho:**
   - **Lunes 30:** Separé los refactorings en commits, uno por cada Extract Method, y los subí al repositorio junto con el commit de la sangría. Después actualicé la documentación de la HU-09: la tabla de code smells, el refinamiento, el README y los índices.
-  - **Martes 1:** Corrí el último test, hice el push al repositorio e hice las correciones del PR que me dijerón.
+  - **Martes 1:** Corrí el último test, hice el push y las correcciones de la segunda revisión del PR #35. Estudié logging. No alcancé a fusionar el PR ni a ver depuración con breakpoints, y se lo avisé a Esteban.
+  - **Miércoles 2:** Fusioné el PR #35 y la HU-09 quedó en Done (31 puntos). Repasé logging y estimación ágil y revisé por encima el código de la HU-01 a la HU-09. Esteban movió la sesión de cierre del Sprint 2 al jueves por su agenda.
+  - **Jueves 3:** Le avisé a Esteban antes de la hora que no me sentía lista para la demo y le pedí pasarla al lunes. Aceptó y la ampliaron: demo de la HU-04 a la HU-10 más la retro. Estudié Pageable, Page y Specification y abrí la rama de la HU-10.
+  - **Viernes 4:** Seguí estudiando Pageable, Page y Specification y preparé la HU-10.
+  - **Sábado 5 y domingo 6:** Empecé la HU-10: escribí la historia, el refinamiento y el `index.md`, y creé `PersonaFiltro` y `PersonaSpecifications`.
+
+## 📅 Semana 11 (7 - 11 diciembre)
+- **Aprendí:**
+  - Que `edadMinima` y `edadMaxima` se filtran con `fechaNacimiento`, convertidas en una fecha límite dentro del `WHERE`, porque `Persona` no guarda la edad (decisión 26).
+  - Que los filtros opcionales se arman con `Specification`: cada filtro es una pieza pequeña y agregar otro no toca los demás (decisión 25).
+  - Que Hibernate 6 con PostgreSQL no escribe `LIMIT` sino `offset ? rows fetch first ? rows only`, y que los `?` son parámetros enviados por separado.
+- **No entendí todavía:** Nada pendiente de la HU-10. Sigo reforzando ProblemDetail y la depuración con breakpoints.
+- **Busqué por mi cuenta:** Por qué Hibernate muestra `offset ? rows fetch first ? rows only` en lugar de `LIMIT`.
+- **IA:** No utilicé la IA en la HU-10. Lo que verifiqué yo: peticiones, que los filtros funcionen en ambos sentidos, SQL en la terminal, clon limpio y que el código no presente errores.
+- **Hecho:**
+  - **Lunes 7:** Terminé todo el código de la HU-10. Me faltaban las pruebas y el push final.
+  - **Martes 8:** Festivo.
+  - **Miércoles 9:** Terminé la HU-10: corrí las pruebas, hice los commits finales (`application.yml`, documentación y README) y el push. Tomé las capturas en Insomnia y en la terminal (9 casos), hice el clon limpio, comprobé que el hash coincide, el `BUILD SUCCESSFUL` y los tests en el navegador. Completé la descripción del PR.
+  - **Jueves 10:** Apliqué los ajustes de la revisión en el PR #36: desempate por `id` con sus tests, `show-sql` fuera del `application.yml`, capturas nuevas, clon limpio (`64770c8`) y correcciones de la documentación.
+
